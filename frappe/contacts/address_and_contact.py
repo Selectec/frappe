@@ -125,11 +125,14 @@ def get_permitted_and_not_permitted_links(doctype):
 	not_permitted_links = []
 
 	meta = frappe.get_meta(doctype)
-	allowed_doctypes = frappe.permissions.get_doctypes_with_read()
+	allowed_doctypes = None
 
 	for df in meta.get_link_fields():
 		if df.options not in ("Customer", "Supplier", "Company", "Sales Partner"):
 			continue
+
+		if allowed_doctypes is None:
+			allowed_doctypes = frappe.permissions.get_doctypes_with_read()
 
 		if df.options in allowed_doctypes:
 			permitted_links.append(df)
