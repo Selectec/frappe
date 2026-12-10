@@ -77,13 +77,16 @@ jobs:
 
             if [ -z "$version" ]; then
                 ref="${{ github.sha }}"
+                source_remote=upstream
             else
                 ref="version-$version-hotfix"
+                # Historical sources live upstream even when this test runs on a fork.
+                source_remote=https://github.com/frappe/frappe.git
             fi
 
             echo "Updating to $ref"
 
-            git -C apps/frappe fetch --depth 1 upstream "$ref":"$ref"
+            git -C apps/frappe fetch --depth 1 "$source_remote" "$ref":"$ref"
             git -C apps/frappe checkout --quiet --force "$ref"
 
             if pgrep honcho > /dev/null; then
